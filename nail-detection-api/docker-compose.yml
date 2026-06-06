@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  nail-detection-api:
+    build: .
+    container_name: nail-detection-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./pretrained_models:/app/pretrained_models
+      - ./mano_data:/app/mano_data
+    environment:
+      - PYOPENGL_PLATFORM=egl
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
